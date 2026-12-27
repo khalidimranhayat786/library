@@ -37,6 +37,15 @@ Both are free without a card. Free limits: the site sleeps after ~15 minutes of 
 
 Other free choices that work the same way: Railway or Koyeb for the site, Supabase for the database. Vercel is possible but needs extra care; Render is the simplest.
 
+## Option A2 - Free hosting without a card (Vercel + Neon)
+
+Use this if Render asks for a card.
+1. Keep the GitHub repository and the Neon database from Option A.
+2. On vercel.com choose **Sign up with GitHub**, then **Add New → Project**, import `library` and keep the detected **Next.js** settings.
+3. Under **Environment Variables** add `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_EMAIL` and `DB_POOL_MAX` = `1`.
+4. Click **Deploy**. The first visit creates the tables and loads the books (a few seconds).
+Vercel has no sleeping delay, but free (Hobby) projects are meant for non-commercial use.
+
 ## Option B - Free, runs on a college PC (temporary link)
 
 Good for a quick demonstration with no accounts anywhere.

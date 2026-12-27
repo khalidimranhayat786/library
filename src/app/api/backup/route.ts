@@ -5,6 +5,7 @@ import { assert, HttpError, requireAdmin, requireUser } from "@/lib/auth";
 import { todayISO } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 const keys = ["categories", "librarians", "settings", "books", "cadets", "loans", "reservations", "finePayments", "activities"] as const;
 type BackupData = Record<(typeof keys)[number], Record<string, unknown>[]>;
 const asDate = (value: unknown) => new Date(String(value));

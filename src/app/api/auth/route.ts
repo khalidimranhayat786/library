@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { librarians } from "@/db/schema";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 const noStore = { "Cache-Control": "no-store" };
 
 /** Called without a bearer token to check whether the browser retained its cookie. */

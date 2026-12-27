@@ -3,6 +3,7 @@ import { performAction } from "@/lib/library-actions";
 import { getSnapshot } from "@/lib/snapshot";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 function respondError(error: unknown) {
   const err = error as Error & { code?: string; cause?: { code?: string } };

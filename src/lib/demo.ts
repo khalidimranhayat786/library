@@ -46,8 +46,8 @@ export async function ensureInitialData() {
       await tx.insert(categories).values(missing.map((name, i) => ({ name, color: colors[i % colors.length], description: `Books in ${name}` }))).onConflictDoNothing();
     }
     const catId = new Map((await tx.select().from(categories)).map((c) => [c.name.toLowerCase(), c.id]));
-    for (let i = 0; i < catalogBooks.length; i += 200) {
-      await tx.insert(books).values(catalogBooks.slice(i, i + 200).map((b) => ({
+    for (let i = 0; i < catalogBooks.length; i += 1000) {
+      await tx.insert(books).values(catalogBooks.slice(i, i + 1000).map((b) => ({
         code: b.code.toUpperCase(), title: b.title, author: b.author, categoryId: catId.get(b.category.toLowerCase()) ?? null,
         publisher: b.publisher, shelf: b.shelf, totalCopies: b.totalCopies, description: b.description, location: "Main Library",
       }))).onConflictDoNothing();
