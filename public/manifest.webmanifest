@@ -1,0 +1,15 @@
+{
+  "name": "Mudasir Riaz Library Management System",
+  "short_name": "MCSB Library",
+  "description": "Library management for Military College Sui, Balochistan, Pakistan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071936",
+  "theme_color": "#0b2349",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "/images/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/images/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

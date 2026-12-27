@@ -1,0 +1,23 @@
+# Render.com blueprint: free web service. Create the database separately on Neon (free)
+# and paste its connection string as DATABASE_URL (see DEPLOYMENT.md).
+services:
+  - type: web
+    name: mudasir-riaz-library
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build:web
+    startCommand: npm run start:web
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Library Administrator
+      - key: ADMIN_EMAIL
+        sync: false

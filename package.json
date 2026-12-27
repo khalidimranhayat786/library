@@ -1,0 +1,53 @@
+{
+  "name": "mudasir-riaz-library",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/check-assets.cjs",
+    "build": "next build",
+    "build:web": "npm run build && node scripts/prepare-web.cjs",
+    "start:web": "node scripts/start-web.cjs",
+    "build:offline": "npm run build && node desktop/prepare.cjs",
+    "offline": "node scripts/offline-server.cjs",
+    "start": "node scripts/start-web.cjs",
+    "desktop": "npm run build:offline && electron desktop/main.cjs",
+    "dist:win": "npm run build:offline && electron-builder --config desktop/electron-builder.json --win",
+    "test:offline": "node scripts/test-auth-offline.cjs && node scripts/test-demo-workspace.cjs && node scripts/test-full-offline-vault.cjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "17.3.1",
+    "drizzle-orm": "0.45.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.70.0",
+    "next": "16.2.6",
+    "pg": "8.20.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "recharts": "^3.10.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/node": "22.19.15",
+    "@types/pg": "8.18.0",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "drizzle-kit": "0.31.10",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "postcss": "8.5.8",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  },
+  "version": "1.0.0",
+  "description": "Offline-first library management system for Military College Sui",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

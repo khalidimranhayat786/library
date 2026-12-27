@@ -1,0 +1,36 @@
+{
+  "appId": "pk.edu.militarycollegesui.mudasirriazlibrary",
+  "productName": "Mudasir Riaz Library",
+  "copyright": "Military College Sui Library",
+  "directories": { "output": "release" },
+  "extraMetadata": { "main": "desktop/main.cjs", "version": "1.0.0", "description": "Offline library management for Military College Sui" },
+  "files": [
+    "desktop/main.cjs",
+    "desktop/icon.png",
+    "!node_modules/electron-builder/**",
+    "!node_modules/app-builder-lib/**",
+    "!node_modules/builder-util/**",
+    "!**/*.map"
+  ],
+  "extraResources": [
+    { "from": ".next/standalone", "to": "standalone", "filter": ["**/*"] },
+    { "from": "desktop/migrations/0000_nebulous_runaways.sql", "to": "schema.sql" },
+    { "from": "desktop/icon.png", "to": "icon.png" }
+  ],
+  "npmRebuild": false,
+  "win": {
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ],
+    "icon": "desktop/icon.ico",
+    "artifactName": "Mudasir-Riaz-Library-${version}-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Mudasir Riaz Library"
+  }
+}
